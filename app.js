@@ -9,7 +9,7 @@ const nf = n => Number(n).toLocaleString("en-IN");
 const T = HI ? {
   goal: (n, g) => (n === 1 ? "प्रशंसक ने" : "प्रशंसकों ने") + " हस्ताक्षर किए हैं। अगला लक्ष्य: " + nf(g),
   stick: n => " · " + nf(n) + " प्रशंसक",
-  first: "बोल रहे प्रशंसकों के साथ जुड़िए।",
+  first: "बदलाव की मांग कर रहे प्रशंसकों के साथ जुड़िए।",
   recent: "अभी साइन किया: ",
   mine0: "आपके लिंक से अभी तक कोई नहीं जुड़ा। अपने ग्रुप में सबसे पहले शेयर करें।",
   mineN: n => "आपके लिंक से अब तक " + n + " प्रशंसक जुड़ चुके हैं। शेयर करते रहिए।",
@@ -27,7 +27,7 @@ const T = HI ? {
 } : {
   goal: (n, g) => (n === 1 ? "fan has" : "fans have") + " signed. Help us reach " + nf(g) + ".",
   stick: n => " · " + nf(n) + " fans have",
-  first: "Join the fans speaking up.",
+  first: "Join the fans calling for change.",
   recent: "Just signed: ",
   mine0: "Your link hasn't brought anyone yet. Be the first in your group to share it.",
   mineN: n => "Your link has brought " + n + (n === 1 ? " fan" : " fans") + " so far. Keep going.",
