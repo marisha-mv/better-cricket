@@ -9,6 +9,7 @@ const nf = n => Number(n).toLocaleString("en-IN");
 const T = HI ? {
   goal: (n, g) => (n === 1 ? "प्रशंसक ने" : "प्रशंसकों ने") + " हस्ताक्षर किए हैं। अगला लक्ष्य: " + nf(g),
   stick: n => " · " + nf(n) + " प्रशंसक",
+  first: "बोल रहे प्रशंसकों के साथ जुड़िए।",
   recent: "अभी साइन किया: ",
   mine0: "आपके लिंक से अभी तक कोई नहीं जुड़ा। अपने ग्रुप में सबसे पहले शेयर करें।",
   mineN: n => "आपके लिंक से अब तक " + n + " प्रशंसक जुड़ चुके हैं। शेयर करते रहिए।",
@@ -26,6 +27,7 @@ const T = HI ? {
 } : {
   goal: (n, g) => (n === 1 ? "fan has" : "fans have") + " signed. Help us reach " + nf(g) + ".",
   stick: n => " · " + nf(n) + " fans have",
+  first: "Join the fans speaking up.",
   recent: "Just signed: ",
   mine0: "Your link hasn't brought anyone yet. Be the first in your group to share it.",
   mineN: n => "Your link has brought " + n + (n === 1 ? " fan" : " fans") + " so far. Keep going.",
@@ -46,14 +48,18 @@ const countries = [["India","भारत"],["United Arab Emirates","संय�
 const $ = id => document.getElementById(id);
 $("co").innerHTML = countries.map(([en, hi]) => `<option value="${en}">${HI ? hi : en}</option>`).join("");
 
+const SHOW_AT = 100; // the real count is shown once it reaches this
 function showCount(n){
   n = Number(n) || 0;
   const goal = MILES.find(m => m > n) || n;
+  const show = n >= SHOW_AT;
+  $("count").hidden = !show;
+  $("fill").parentElement.hidden = !show;
   $("count").textContent = nf(n);
-  $("count2").textContent = nf(n);
-  $("goal").textContent = T.goal(n, goal);
+  $("count2").textContent = show ? nf(n) + " " : "";
+  $("goal").textContent = show ? T.goal(n, goal) : T.first;
   $("fill").style.width = Math.min(100, n / goal * 100) + "%";
-  $("stickN").textContent = n >= 100 ? T.stick(n) : "";
+  $("stickN").textContent = show ? T.stick(n) : "";
 }
 function renderRecent(list){
   if (!list || !list.length) return;
