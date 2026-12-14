@@ -16,181 +16,11 @@
 <meta name="color-scheme" content="light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light;--ink:#1a1a1a;--mute:#555;--soft:#777;--line:#e3e3e3;--card:#f7f7f7;--bg:#fff;--accent:#b3121f;--onaccent:#fff}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-[id]{scroll-margin-top:80px}
-.chart{margin:0 0 44px;padding:24px;border:1px solid var(--line);border-radius:10px;background:#fff}
-.chart figcaption{font:600 17px/1.35 Inter,sans-serif;margin:0 0 16px}
-.cap{margin:14px 0 0!important;font:400 14px/1.5 Inter,sans-serif;color:var(--mute)}
-.legend{display:flex;gap:18px;font:500 13px Inter,sans-serif;color:#444;margin-bottom:14px}
-.legend span{display:flex;align-items:center;gap:6px}
-.legend i{width:12px;height:12px;display:inline-block}
-.w{background:#2f6f4f}.d{background:#c9c9c9}.l{background:var(--accent)}
-.sbar{display:grid;grid-template-columns:130px minmax(0,1fr) 56px;gap:14px;align-items:center;margin-bottom:12px;font:500 15px Inter,sans-serif}
-.sbar .nm small{display:block;font-size:12px;color:var(--soft);font-weight:400}
-.sbar.g .nm{font-weight:700}
-.trk{display:flex;height:26px;gap:2px}
-.trk i{display:flex;align-items:center;justify-content:center;font:600 12px Inter,sans-serif;font-style:normal;color:#fff;min-width:0;overflow:hidden}
-.trk i.d{color:#333}
-.sbar b{text-align:right;font-weight:700}
-.sbar.g b{color:var(--accent)}
-.tl{position:relative;height:120px;margin:8px 6px 0}
-.tl .axis{position:absolute;left:0;right:0;top:62px;height:2px;background:#d0d0d0}
-.tl .ev{position:absolute;top:0;height:120px;transform:translateX(-50%)}
-.tl .dot{position:absolute;left:50%;top:55px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#7a7a7a;border:2px solid #fff;box-shadow:0 0 0 1px #7a7a7a}
-.tl .red .dot{background:var(--accent);box-shadow:0 0 0 1px var(--accent)}
-.tl .lb{position:absolute;top:80px;left:50%;transform:translateX(-50%);font:700 14px/1.25 Inter,sans-serif;text-align:center;white-space:nowrap}
-.tl .lb small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
-.tl .red .lb{color:var(--accent)}
-.tl .up .lb{top:0}
-.tl .ev.red{transform:translateX(-100%)}
-.tl .ev.red.up{transform:translateX(-50%)}
-.tl .ev.red .lb{left:auto;right:-8px;transform:none;text-align:right}
-.tl .ev.red.up .lb{right:auto;left:50%;transform:translateX(-70%)}
-.tl .ev.red .dot{left:auto;right:-8px;margin-left:0}
-.tl .ev.red.up .dot{left:50%;right:auto;margin-left:-8px}
-.tl .yr{position:absolute;top:30px;font:500 12px Inter,sans-serif;color:var(--soft)}
-.tl .yr.r{text-align:right}
-.sq{display:grid;grid-template-columns:130px minmax(0,1fr) 30px;gap:14px;align-items:center;margin-bottom:10px;font:500 15px Inter,sans-serif}
-.sq .boxes{display:flex;gap:6px}
-.sq .boxes i{width:26px;height:26px;background:var(--accent);border-radius:3px}
-.sq b{text-align:right}
-body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.7 "Source Serif 4",Georgia,serif;overflow-x:clip}
-a{color:inherit}
-[hidden]{display:none!important}
-.sans,label,button,input,select,textarea,nav,header,footer,.note{font-family:Inter,system-ui,sans-serif}
-sup{font:600 .62em Inter,sans-serif;color:var(--accent);line-height:0;margin-left:1px}
-sup a{text-decoration:none}
-.wrap{max-width:1160px;margin:0 auto;padding:0 32px}
-header.top{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}
-header.top .wrap{height:62px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-header.top b{font:700 17px Inter,sans-serif;letter-spacing:-.01em}
-header.top nav{display:flex;gap:22px;align-items:center;font-size:15px;font-weight:500}
-header.top nav a{text-decoration:none;color:#444}
-header.top nav a.cta{background:var(--accent);color:#fff;padding:9px 18px;border-radius:6px;font-weight:600}
-main.wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:"intro sign" "body sign";column-gap:72px;padding-top:52px;padding-bottom:40px;align-items:start}
-.intro{grid-area:intro;max-width:700px}
-.body{grid-area:body;max-width:700px}
-#sign{grid-area:sign;position:sticky;top:86px;align-self:start}
-.kicker{margin:0 0 16px;font:600 14px Inter,sans-serif;color:var(--accent)}
-h1{margin:0;font-size:clamp(38px,5.2vw,58px);line-height:1.06;font-weight:700;letter-spacing:-.02em}
-.deck{margin:20px 0 0;font-size:22px;line-height:1.45;color:#3a3a3a}
-.byline{margin:22px 0 32px;font:400 15px/1.55 Inter,sans-serif;color:var(--mute)}
-.byline b{color:var(--ink);font-weight:600}
-.body p{margin:0 0 20px}
-h2{font-size:32px;line-height:1.2;margin:56px 0 8px}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:28px 0 40px}
-.stats div{border-top:3px solid var(--accent);padding-top:12px}
-.stats b{display:block;font:700 44px/1 "Source Serif 4",Georgia,serif}
-.stats span{display:block;font:400 15px/1.45 Inter,sans-serif;color:#444;margin-top:8px}
-figure{margin:0 0 40px}
-figcaption{font:600 16px Inter,sans-serif;margin-bottom:14px}
-.row{display:grid;grid-template-columns:140px minmax(0,1fr) 56px;gap:14px;align-items:center;font:500 15px Inter,sans-serif;margin-bottom:12px}
-.row .t{height:18px;background:#f0f0f0}
-.row .t i{display:block;height:100%;background:#9a9a9a}
-.row.g .t i{background:var(--accent)}
-.row b{text-align:right;font-weight:600}
-blockquote{margin:0 0 40px;padding:2px 0 2px 22px;border-left:3px solid var(--ink)}
-blockquote p{margin:0!important;font-size:24px;line-height:1.45;font-style:italic}
-blockquote cite{display:block;margin-top:12px;font:500 14px Inter,sans-serif;color:var(--mute);font-style:normal}
-.box{margin-top:48px;padding:30px;background:var(--card);border-radius:10px}
-.box h2{margin:0 0 12px;font-size:28px}
-.box p{font-size:18px;line-height:1.65}
-.facts{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:12px}
-.facts li{padding:14px 18px;border-left:3px solid var(--accent);background:var(--card);border-radius:0 8px 8px 0;font-size:18px;line-height:1.6}
-.facts li b{font-family:Inter,sans-serif;font-weight:700;font-size:16px;display:block;margin-bottom:2px}
-.qgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0 18px}
-.qc{margin:0;padding:20px 20px 16px;border:1px solid var(--line);border-radius:10px;background:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
-.qc blockquote{margin:0;padding:0;border:0;font-size:19px;line-height:1.45;font-style:italic}
-.qc figcaption{font:400 13px/1.45 Inter,sans-serif;color:var(--mute)}
-.qc figcaption b{display:block;font-size:15px;color:var(--ink);font-weight:700}
-.fair{font-size:15px!important;line-height:1.6!important;padding:14px 16px;background:var(--card);border-radius:8px;margin:0 0 8px!important}
-.box p:last-child,.ask p:last-child{margin-bottom:0}
-.ask{margin-top:32px;border:2px solid var(--ink);border-radius:10px;padding:30px}
-.ask .label{margin:0 0 8px;font:600 14px Inter,sans-serif;color:var(--accent)}
-.ask .req{font-size:22px;line-height:1.5}
-.sources{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);font:400 14px/1.6 Inter,sans-serif;color:var(--mute)}
-.sources h3{margin:0 0 10px;font:600 15px Inter,sans-serif;color:var(--ink)}
-.sources ol{margin:0;padding-left:20px}
-.sources li{margin-bottom:6px}
-/* sign card */
-.card{border:1px solid var(--line);border-radius:12px;padding:24px;box-shadow:0 6px 24px rgba(0,0,0,.06);background:#fff;font-family:Inter,sans-serif}
-.count{font:700 36px/1 "Source Serif 4",Georgia,serif}
-.goal{margin:6px 0 12px;font-size:15px;color:#444}
-.bar{height:6px;background:#f0f0f0;border-radius:3px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .6s}
-.big-goal{margin:10px 0 0;font-size:13px;color:var(--soft)}
-.recent{margin:10px 0 0;font-size:13px;line-height:1.45;color:var(--mute)}
-.recent b{color:var(--ink);font-weight:600}
-form{display:grid;gap:14px;margin-top:20px}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-label{display:grid;gap:6px;font-size:14px;font-weight:600}
-input,select,textarea{font:16px Inter,sans-serif;padding:0 12px;height:46px;border:1px solid #c9c9c9;border-radius:6px;background:#fff;color:var(--ink);width:100%}
-textarea{height:auto;min-height:96px;padding:10px 12px;resize:vertical;line-height:1.45}
-input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid #f4b8bd;outline-offset:1px;border-color:var(--accent)}
-.consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;line-height:1.45;color:#333}
-.consent input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--accent)}
-button{font:700 17px Inter,sans-serif;border:0;border-radius:8px;height:52px;background:var(--accent);color:#fff;cursor:pointer;width:100%}
-button[disabled]{opacity:.6;cursor:default}
-.note{margin:0;font-size:13px;line-height:1.45;color:var(--soft)}
-.err{color:var(--accent)}
-#share h3{font:700 22px/1.25 "Source Serif 4",Georgia,serif;margin:0 0 6px}
-#why{padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid var(--line)}
-.cform{display:grid;gap:10px;margin:12px 0 0}
-.mine{font-weight:600;font-size:15px;color:var(--accent);margin:6px 0 0}
-a.big{display:flex;align-items:center;justify-content:center;height:52px;border-radius:8px;background:#1fa855;color:#fff;text-decoration:none;font:700 17px Inter,sans-serif;margin-top:14px}
-.btns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:8px 0 10px}
-.btns a,.btns button{display:flex;align-items:center;justify-content:center;height:46px;border-radius:8px;font:600 15px Inter,sans-serif;text-decoration:none;padding:0 8px}
-.ig{background:linear-gradient(45deg,#f58529,#dd2a7b 55%,#8134af)!important;color:#fff!important}
-.x{background:#111;color:#fff}.fb{background:#1b5fd9;color:#fff}.cp{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important}
-#msgTxt{font-size:14px;background:var(--card)}
-.hp{position:absolute;left:-9999px}
-/* comments */
-#comments{border-top:1px solid var(--line);background:var(--card);padding:56px 0 64px}
-#comments .inner{max-width:700px}
-#comments h2{margin:0 0 6px}
-.clist{display:grid;gap:12px;list-style:none;margin:22px 0 0;padding:0}
-.clist li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
-.clist .who{font:600 15px Inter,sans-serif}
-.clist .when{font:400 13px Inter,sans-serif;color:var(--soft)}
-.clist p{margin:6px 0 0;font-size:17px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
-footer{border-top:1px solid var(--line);padding:24px 0 40px;font:400 13px/1.6 Inter,sans-serif;color:var(--soft)}
-.stick{display:none}
-@media(max-width:900px){
- main.wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "sign" "body";padding-top:32px}
- #sign{position:static;margin-bottom:40px}
- header.top nav a:not(.cta){display:none}
- .stick{display:flex;position:fixed;left:14px;right:14px;bottom:14px;z-index:9;justify-content:center;gap:6px;height:52px;align-items:center;border-radius:10px;background:var(--accent);color:#fff;font:700 17px Inter,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.18);transition:transform .25s}
- .stick.off{transform:translateY(160%)}
- footer{padding-bottom:90px}
-}
-@media(max-width:560px){
- .qgrid{grid-template-columns:minmax(0,1fr)}
- .qc blockquote{font-size:17px}
- .sbar,.sq{grid-template-columns:96px minmax(0,1fr) 46px;gap:10px;font-size:13px}
- .chart{padding:16px}
- .tl .lb small{display:none}
- .tl .up .lb{top:18px}
- .sq .boxes i{width:22px;height:22px}
- .wrap{padding:0 18px}
- body{font-size:17px}
- .deck{font-size:19px}
- .stats{grid-template-columns:minmax(0,1fr);gap:16px}
- .stats b{font-size:38px}
- .row{grid-template-columns:110px minmax(0,1fr) 50px;font-size:14px}
- h2{font-size:26px}
- blockquote p{font-size:20px}
- .box,.ask{padding:22px}
- .ask .req{font-size:19px}
- .two{grid-template-columns:minmax(0,1fr)}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i,.stick{transition:none}}
-</style>
+<link rel="alternate" hreflang="hi" href="https://better-cricket.com/hi/">
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<header class="top"><div class="wrap"><b>Better Cricket</b><nav><a href="#letter">The letter</a><a href="#experts">Experts</a><a href="#evidence">Evidence</a><a href="#sources">Sources</a><a href="#comments">Why fans signed</a><a class="cta" href="#sign">Sign</a></nav></div></header>
+<header class="top"><div class="wrap"><b>Better Cricket</b><nav><a href="#letter">The letter</a><a href="#experts">Experts</a><a href="#evidence">Evidence</a><a href="#sources">Sources</a><a href="#comments">Why fans signed</a><a href="/hi/" lang="hi" class="lang">हिंदी</a><a class="cta" href="#sign">Sign</a></nav></div></header>
 
 <main class="wrap" id="letter">
  <div class="intro">
@@ -250,15 +80,19 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;font:400 13px/1.6 In
   <p>We are fans of the Indian cricket team, in India and around the world. Under Mr Gambhir, India won the 2025 Champions Trophy, the 2025 Asia Cup and the 2026 T20 World Cup, and are ranked No. 1 in ODI cricket.<sup><a href="#s1">1</a></sup> We thank him and the players for that.</p>
   <p>But a team is more than its trophies, and we are worried about what is happening to ours. It started with our greats: Ravichandran Ashwin retired in the middle of a tour, and Rohit Sharma and Virat Kohli left Test cricket within days of each other.<sup><a href="#s2">2</a></sup> Players play their best when they feel safe in the dressing room and have time in settled roles to build a rhythm. Under Mr Gambhir, our players have had neither.</p>
 
+  <h2>Build the team. Don't break it apart.</h2>
+  <p>Virat Kohli and Rohit Sharma are still scoring hundreds for India in ODIs. In Visakhapatnam on 13 December, Rohit made 106 and Virat 136.<sup><a href="#s22">22</a></sup> When the 2027 World Cup starts, Rohit will be 40 and Virat 38. For both, it may well be the last chance to lift a World Cup.</p>
+  <p>The next ten months should be about building a team around players like them: settled roles, a dressing room where everyone feels backed, and young players brought in with care. A World Cup team is built, not broken apart and rebuilt every series.</p>
+
   <h2 id="experts">What India's cricket greats are saying</h2>
   <p>We are not the only ones worried. Some of the most respected names in Indian cricket have said the same thing in public.</p>
   <div class="qgrid">
    <figure class="qc"><blockquote>“Koi backing nahi hai, sab darr ke khel rahe hain. Everyone is playing with fear. No one is playing freely.”</blockquote><figcaption><b>Mohammad Kaif</b><span>Former India batter · Nov 2025<sup><a href="#s13">13</a></sup></span></figcaption></figure>
-   <figure class="qc"><blockquote>“Under your leadership, there have been too many changes. The team has only been transiting. You keep saying transition and ensure no one becomes permanent.”</blockquote><figcaption><b>Kris Srikkanth</b><span>Former India captain and chief selector · Dec 2026<sup><a href="#s14">14</a></sup></span></figcaption></figure>
-   <figure class="qc"><blockquote>“Experience optional, transition permanent.”</blockquote><figcaption><b>Ravi Shastri</b><span>Former India head coach · Dec 2026<sup><a href="#s15">15</a></sup></span></figcaption></figure>
-   <figure class="qc"><blockquote>“You can't get players in a side and hope they will develop and grow in the team.”</blockquote><figcaption><b>Anil Kumble</b><span>Former India captain and head coach · Nov 2025<sup><a href="#s16">16</a></sup></span></figcaption></figure>
    <figure class="qc"><blockquote>“Gambhir's comments were out of place and hit below the belt. That, to me, is simply not cricket.”</blockquote><figcaption><b>Kapil Dev</b><span>1983 World Cup-winning captain · Dec 2026<sup><a href="#s17">17</a></sup></span></figcaption></figure>
+   <figure class="qc"><blockquote>“You can't get players in a side and hope they will develop and grow in the team.”</blockquote><figcaption><b>Anil Kumble</b><span>Former India captain and head coach · Nov 2025<sup><a href="#s16">16</a></sup></span></figcaption></figure>
+   <figure class="qc"><blockquote>“Under your leadership, there have been too many changes. The team has only been transiting. You keep saying transition and ensure no one becomes permanent.”</blockquote><figcaption><b>Kris Srikkanth</b><span>Former India captain and chief selector · Dec 2026<sup><a href="#s14">14</a></sup></span></figcaption></figure>
    <figure class="qc"><blockquote>“If a player is dropped, tell them why so that the player is not in doubt.”</blockquote><figcaption><b>Mohammad Kaif</b><span>Former India batter · Jul 2026<sup><a href="#s21">21</a></sup></span></figcaption></figure>
+   <figure class="qc"><blockquote>“Experience optional, transition permanent.”</blockquote><figcaption><b>Ravi Shastri</b><span>Former India head coach · Dec 2026<sup><a href="#s15">15</a></sup></span></figcaption></figure>
   </div>
   <p class="note fair">Not everyone agrees. After the South Africa series in November 2025, Sunil Gavaskar said <i>“the coach can prepare a team. But it's out there in the middle that the players have to deliver,”</i> and R Ashwin defended Mr Gambhir too.<sup><a href="#s20">20</a></sup> A year later, Ashwin said of Siraj's treatment that <i>“the team management is running a lorry over him.”</i><sup><a href="#s18">18</a></sup></p>
 
@@ -273,6 +107,10 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;font:400 13px/1.6 In
 
   <h2>No time to build a rhythm</h2>
   <p>Players need to know their role. Instead, India's batting order has been reshuffled so often that Wisden wrote India "no longer have a batting order".<sup><a href="#s9">9</a></sup> When roles keep changing, players stop playing freely and start playing for their place.</p>
+
+  <h2>Fixing the wrong thing</h2>
+  <p>India's batting is not the problem. In Visakhapatnam, Rohit and Virat made hundreds and India scored 340. Sri Lanka still chased it down with 47 balls to spare.<sup><a href="#s22">22</a></sup> The bowling is where the World Cup will be won or lost, especially on South African pitches.</p>
+  <p>Jasprit Bumrah, India's pace leader, played his first ODI in 968 days in July 2026.<sup><a href="#s23">23</a></sup> Mohammed Shami, India's leading wicket-taker in ODI World Cups, has not played for India since March 2025. Ten months before the World Cup, the coaching should be building a settled, confident bowling attack, not reshuffling a batting order that works.</p>
 
   <h2 id="evidence">Where it shows</h2>
   <p class="note" style="font-size:15px">Every figure is linked in the sources below.</p>
@@ -321,7 +159,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;font:400 13px/1.6 In
 
   <div class="ask">
    <p class="label">Our request</p>
-   <p class="req">Replace Gautam Gambhir as head coach of the India men's team, and appoint a new head coach now, someone like VVS Laxman, so our players have a coach they feel backed by and the time to build their rhythm before the 2027 World Cup.</p>
+   <p class="req">Replace Gautam Gambhir as head coach of the India men's team, and appoint a new head coach now, someone like VVS Laxman, so our players have a coach who builds the team rather than breaking it apart, and the time to build their rhythm before the 2027 World Cup.</p>
    <p>We will always support the players who wear the India shirt. We ask for this because we want them to play without fear.</p>
    <p>Yours sincerely,<br><b class="sans"><span id="count2">0</span> fans of Indian cricket</b></p>
   </div>
@@ -350,6 +188,8 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;font:400 13px/1.6 In
     <li id="s19">Karthik Krishnaswamy: <a href="https://africa.espn.com/cricket/story/_/id/47022036/the-gambhir-gamble-paying-india">ESPNcricinfo, 19 Nov 2025</a></li>
     <li id="s20">Sunil Gavaskar, India Today, via AFP: <a href="https://www.ewn.co.za/2025/11/27/gavaskar-calls-for-post-mortem-after-india-test-debacle">EWN, 27 Nov 2025</a>; R Ashwin: <a href="https://gulfnews.com/sport/cricket/gavaskar-ashwin-back-coach-gambhir-after-south-africa-whitewash-1.500361641">Gulf News, 27 Nov 2025</a></li>
     <li id="s21">Mohammad Kaif to Cricbuzz: <a href="https://www.crictracker.com/cricket-news/ill-give-him-4-out-of-10-mohammad-kaif-rates-gautam-gambhirs-tenure-as-india-coach/">CricTracker, 15 Jul 2026</a></li>
+    <li id="s22">India v Sri Lanka, 1st ODI, Visakhapatnam, 13 Dec 2026: <a href="https://www.cricinfo.com/series/sri-lanka-in-india-2026-27-1529220/india-vs-sri-lanka-1st-odi-1529235/live-match-blog">ESPNcricinfo</a></li>
+    <li id="s23">Bumrah's return to ODIs: <a href="https://www.cricinfo.com/photo/jasprit-bumrah-was-playing-his-first-odi-since-the-2023-world-cup-final-1545599">ESPNcricinfo</a>; <a href="https://businessupturn.com/sports/cricket/jasprit-bumrah-returns-to-odis-after-968-days-last-played-in-2023-world-cup-final/">Business Upturn</a></li>
    </ol>
   </section>
  </div>
@@ -366,183 +206,6 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;font:400 13px/1.6 In
 <a class="stick" id="stick" href="#sign">Sign the letter<span id="stickN"></span></a>
 <footer><div class="wrap">An independent petition by India cricket fans. Not connected with the BCCI, any player or any team.</div></footer>
 
-<script>
-{
-// Set these two before publishing:
-const ENDPOINT = "https://script.google.com/macros/s/AKfycbxyK6FTc5kP0dyRWsyn-EltWcqptP17u_4iR_GJrH2qvXPNLEVR-zh3VuCRAMMgNLDB/exec"; // the Apps Script web app address ending in /exec
-const URL_LIVE = location.origin + location.pathname; // the address people share
-const REF = (new URLSearchParams(location.search).get("ref") || "").replace(/[^a-z0-9]/gi, "").slice(0, 12);
-const MILES = [100, 500, 1000, 5000, 10000, 25000, 50000, 100000, 250000, 500000, 1000000];
-const countries = ["India","United Arab Emirates","United Kingdom","United States","Australia","Canada","Singapore","Malaysia","New Zealand","South Africa","Saudi Arabia","Qatar","Other"];
-const $ = id => document.getElementById(id);
-$("co").innerHTML = countries.map(c => `<option>${c}</option>`).join("");
-
-function showCount(n){
-  n = Number(n) || 0;
-  const goal = MILES.find(m => m > n) || n;
-  $("count").textContent = n.toLocaleString("en-IN");
-  $("count2").textContent = n.toLocaleString("en-IN");
-  $("goal").textContent = (n === 1 ? "fan has" : "fans have") + " signed. Help us reach " + goal.toLocaleString("en-IN") + ".";
-  $("fill").style.width = Math.min(100, n / goal * 100) + "%";
-  $("stickN").textContent = n >= 100 ? " · " + n.toLocaleString("en-IN") + " fans have" : "";
-}
-function renderRecent(list){
-  if (!list || !list.length) return;
-  const el = $("recent"); el.textContent = "Just signed: ";
-  list.slice(0, 3).forEach((r, i) => {
-    const b = document.createElement("b"); b.textContent = r.name + (r.country ? " (" + r.country + ")" : "");
-    el.append(b, document.createTextNode(i < Math.min(3, list.length) - 1 ? ", " : ""));
-  });
-  el.hidden = false;
-}
-function onCount(j){ showCount(j.count); renderRecent(j.recent); }
-showCount(Number($("count").textContent.replace(/[^0-9]/g, "")) || 0);
-
-function who(d){ return { name: d.first + (d.last ? " " + d.last[0].toUpperCase() + "." : ""), country: d.country === "Other" ? "" : d.country }; }
-let signer = null;
-try { signer = JSON.parse(localStorage.getItem("pwho") || "null"); } catch (e) {}
-function showShare(code){
-  if (signer) $("whyAs").textContent = signer.name + (signer.country ? ", " + signer.country : "");
-  try { if (localStorage.getItem("pcommented")) $("why").hidden = true; } catch (e) {}
-  if (!signer) $("why").hidden = true;
-  const link = URL_LIVE + (code ? "?ref=" + code : "");
-  const txt = `I signed the open letter asking the BCCI to replace Gautam Gambhir. Our greats gone early, Shami frozen out, Siraj dropped, two home whitewashes in 13 months. Players need to feel safe and build a rhythm. Add your name: ${link}`;
-  $("msgTxt").value = txt;
-  $("sWa").href = "https://wa.me/?text=" + encodeURIComponent(txt);
-  $("sX").href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(txt.replace("I signed the open letter asking the BCCI", "I signed the open letter asking .@BCCI") + " #NewCoachNow");
-  $("sFb").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(link);
-  $("f").hidden = true; $("share").hidden = false;
-  myCode = code || ""; loadMine();
-  document.body.classList.add("signed"); $("stick").classList.add("off");
-}
-let myCode = "";
-function loadMine(){
-  if (!myCode) return;
-  fetch(ENDPOINT + "?action=ref&code=" + encodeURIComponent(myCode)).then(r => r.json()).then(j => {
-    if (!j.ok || typeof j.brought !== "number") return;
-    $("mine").textContent = j.brought === 0 ? "Your link hasn't brought anyone yet. Be the first in your group to share it."
-      : "Your link has brought " + j.brought + (j.brought === 1 ? " fan" : " fans") + " so far. Keep going.";
-    $("mine").hidden = false;
-  }).catch(() => {});
-}
-setInterval(loadMine, 60000);
-
-function wrap(ctx, text, maxW){
-  const words = text.split(" "), lines = []; let line = "";
-  for (const w of words) { const t = line ? line + " " + w : w; if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; }
-  if (line) lines.push(line); return lines;
-}
-async function storyCard(){
-  try { await document.fonts.load('700 110px "Source Serif 4"'); await document.fonts.load('700 40px Inter'); } catch (e) {}
-  const c = document.createElement("canvas"); c.width = 1080; c.height = 1920;
-  const x = c.getContext("2d"), L = 90, W = 900;
-  x.fillStyle = "#ffffff"; x.fillRect(0, 0, 1080, 1920);
-  x.fillStyle = "#1a1a1a"; x.font = '700 46px Inter, sans-serif'; x.fillText("Better Cricket", L, 190);
-  x.fillStyle = "#b3121f"; x.font = '600 34px Inter, sans-serif'; x.textAlign = "right"; x.fillText("Open letter to the BCCI", L + W, 190); x.textAlign = "left";
-  x.fillStyle = "#e3e3e3"; x.fillRect(L, 230, W, 3);
-  x.fillStyle = "#b3121f"; x.font = '700 150px "Source Serif 4", Georgia, serif'; x.fillText("I signed.", L, 480);
-  x.fillStyle = "#1a1a1a"; x.font = '700 84px "Source Serif 4", Georgia, serif';
-  let y = 650; for (const ln of wrap(x, "It's time for a new India head coach.", W)) { x.fillText(ln, L, y); y += 100; }
-  x.fillStyle = "#444"; x.font = '400 46px Inter, sans-serif'; y += 50;
-  for (const ln of wrap(x, "Players play their best when they feel safe and have time to build a rhythm.", W)) { x.fillText(ln, L, y); y += 64; }
-  x.fillStyle = "#b3121f"; x.beginPath(); x.roundRect(L, 1500, W, 150, 24); x.fill();
-  x.fillStyle = "#fff"; x.font = '700 60px Inter, sans-serif'; x.textAlign = "center"; x.fillText("better-cricket.com", 540, 1597); x.textAlign = "left";
-  x.fillStyle = "#555"; x.font = '500 38px Inter, sans-serif'; x.textAlign = "center"; x.fillText("Add your name. Link in my story.", 540, 1730);
-  x.fillStyle = "#b3121f"; x.fillRect(0, 1880, 1080, 40);
-  return new Promise(r => c.toBlob(r, "image/png"));
-}
-$("sIg").onclick = async () => {
-  const b = $("sIg"); b.textContent = "Making your card...";
-  const blob = await storyCard();
-  const file = new File([blob], "better-cricket-i-signed.png", { type: "image/png" });
-  try {
-    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); b.textContent = "Instagram story"; return; }
-  } catch (e) { b.textContent = "Instagram story"; return; }
-  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.append(a); a.click(); a.remove();
-  b.textContent = "Saved. Add it to your story";
-};
-const io = new IntersectionObserver(es => { if (!document.body.classList.contains("signed")) $("stick").classList.toggle("off", es[0].isIntersecting); });
-io.observe($("sign"));
-$("sCp").onclick = () => {
-  const done = () => { $("sCp").textContent = "Copied"; };
-  try { navigator.clipboard.writeText($("msgTxt").value).then(done, () => { $("msgTxt").select(); document.execCommand("copy"); done(); }); }
-  catch (e) { $("msgTxt").select(); document.execCommand("copy"); done(); }
-};
-try { const c = localStorage.getItem("pcode"); if (c) showShare(c); } catch (e) {}
-
-const wait = ms => new Promise(r => setTimeout(r, ms));
-async function call(fn, data, tries){
-  tries = tries || 4;
-  for (let n = tries; n > 0; n--) {
-    try {
-      let r;
-      if (fn === "getCount" || fn === "getComments") {
-        r = await fetch(ENDPOINT + "?action=" + (fn === "getCount" ? "count" : "comments"));
-      } else {
-        r = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ action: fn === "sign" ? "sign" : "comment" }, data)) });
-      }
-      const j = await r.json();
-      if (!j.ok) {
-        if (n > 1 && /lock|timed out|Service|too many|try again/i.test(j.error || "")) { await wait(1500 + Math.random() * 2500); continue; }
-        throw new Error(j.error || "Failed");
-      }
-      return fn === "getComments" ? j.comments : j;
-    } catch (e) {
-      if (n <= 1 || /name|email|tick|comment/i.test(e.message)) throw e.message;
-      await wait(1500 + Math.random() * 2500);
-    }
-  }
-}
-call("getCount", null, 2).then(onCount).catch(() => {});
-
-$("f").addEventListener("submit", e => {
-  e.preventDefault();
-  const msg = $("msg"); msg.classList.add("err");
-  const d = { first: $("fn").value.trim(), last: $("ln").value.trim(), email: $("em").value.trim(), country: $("co").value, phone: "", consent: $("ok").checked, consentText: $("consentText").textContent, ref: REF, website: $("hp").value };
-  if (!d.first || !d.last) { msg.textContent = "Please add your first and last name."; return; }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) { msg.textContent = "Please check your email address."; return; }
-  if (!d.consent) { msg.textContent = "Please tick the box to add your name."; return; }
-  $("go").disabled = true; $("go").textContent = "Signing...";
-  call("sign", d).then(r => {
-    try { localStorage.setItem("pcode", r.code || ""); localStorage.setItem("pwho", JSON.stringify(who(d))); } catch (e) {}
-    signer = who(d); showCount(r.count); msg.classList.remove("err"); showShare(r.code);
-  }).catch(m => {
-    msg.textContent = /name|email|tick/.test(m) ? m : "Your signature didn't save. Please try again in a moment.";
-    $("go").disabled = false; $("go").textContent = "Sign the petition";
-  });
-});
-
-function renderComments(list){
-  const ul = $("clist"); ul.textContent = "";
-  if (!list.length) { const li = document.createElement("li"); li.className = "note"; li.textContent = "No comments yet. Be the first."; ul.append(li); return; }
-  for (const c of list) {
-    const li = document.createElement("li");
-    const who = document.createElement("div"); who.className = "who"; who.textContent = c.name + (c.country ? ", " + c.country : "");
-    const when = document.createElement("div"); when.className = "when"; when.textContent = new Date(c.at).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
-    const p = document.createElement("p"); p.textContent = c.text;
-    li.append(who, when, p); ul.append(li);
-  }
-}
-function loadComments(){ call("getComments", null, 2).then(renderComments).catch(() => { $("clist").textContent = "Comments could not load. Please refresh the page."; }); }
-loadComments();
-
-$("cf").addEventListener("submit", e => {
-  e.preventDefault();
-  const m = $("cmsg"); m.classList.add("err");
-  if (!signer) return;
-  const d = { name: signer.name, country: signer.country, text: $("ct").value.trim(), website: $("chp").value };
-  if (d.text.length < 3) { m.textContent = "Please write a comment."; return; }
-  $("cgo").disabled = true;
-  call("postComment", d).then(() => {
-    try { localStorage.setItem("pcommented", "1"); } catch (e) {}
-    $("cf").hidden = true; m.classList.remove("err");
-    const done = document.createElement("p"); done.className = "note"; done.textContent = "Posted. Thank you. You'll see it under the letter."; $("why").append(done);
-    loadComments();
-  }).catch(x => { m.textContent = "Your comment didn't post. Please try again."; $("cgo").disabled = false; });
-});
-
-setInterval(() => call("getCount", null, 1).then(onCount).catch(() => {}), 30000);
-}
-</script>
+<script src="/app.js"></script>
 </body>
 </html>
