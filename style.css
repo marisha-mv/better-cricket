@@ -89,6 +89,8 @@ blockquote cite{display:block;margin-top:12px;font:500 14px Inter,sans-serif;col
 .qc figcaption{font:400 13px/1.45 Inter,sans-serif;color:var(--mute)}
 .qc figcaption b{display:block;font-size:15px;color:var(--ink);font-weight:700}
 .fair{font-size:15px!important;line-height:1.6!important;padding:14px 16px;background:var(--card);border-radius:8px;margin:0 0 8px!important}
+.hook{font:700 24px/1.35 "Source Serif 4",Georgia,serif;margin:0 0 28px!important;padding:18px 22px;border-left:4px solid var(--accent);background:#fff5f5}
+html[lang=hi] .hook{font-family:"Noto Serif Devanagari",serif;line-height:1.6}
 .box p:last-child,.ask p:last-child{margin-bottom:0}
 .ask{margin-top:32px;border:2px solid var(--ink);border-radius:10px;padding:30px}
 .ask .label{margin:0 0 8px;font:600 14px Inter,sans-serif;color:var(--accent)}
@@ -149,6 +151,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;font:400 13px/1.6 In
  footer{padding-bottom:90px}
 }
 @media(max-width:560px){
+ .hook{font-size:20px}
  .qgrid{grid-template-columns:minmax(0,1fr)}
  .qc blockquote{font-size:17px}
  .sbar,.sq{grid-template-columns:96px minmax(0,1fr) 46px;gap:10px;font-size:13px}
