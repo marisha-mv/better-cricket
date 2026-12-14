@@ -91,6 +91,16 @@ blockquote cite{display:block;margin-top:12px;font:500 14px Inter,sans-serif;col
 .fair{font-size:15px!important;line-height:1.6!important;padding:14px 16px;background:var(--card);border-radius:8px;margin:0 0 8px!important}
 .hook{font:700 24px/1.35 "Source Serif 4",Georgia,serif;margin:0 0 28px!important;padding:18px 22px;border-left:4px solid var(--accent);background:#fff5f5}
 html[lang=hi] .hook{font-family:"Noto Serif Devanagari",serif;line-height:1.6}
+.chain{list-style:none;counter-reset:c;padding:0;margin:18px 0 24px;display:grid;gap:0}
+.chain li{counter-increment:c;position:relative;padding:0 0 26px 58px;font-size:18px;line-height:1.65}
+.chain li::before{content:counter(c);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;font:700 17px/38px Inter,sans-serif;text-align:center}
+.chain li::after{content:"";position:absolute;left:18px;top:42px;bottom:4px;width:2px;background:#f0c9cc}
+.chain li:last-child::after{display:none}
+.chain li b{display:block;font:700 19px/1.35 Inter,sans-serif;margin:6px 0 6px}
+html[lang=hi] .chain li b{font-family:"Noto Sans Devanagari",Inter,sans-serif}
+.backbox{margin:0 0 8px;padding:20px 22px;border:2px solid var(--ink);border-radius:10px;font-size:18px;line-height:1.65}
+.backbox b{display:block;font:700 22px/1.3 "Source Serif 4",Georgia,serif;margin-bottom:6px}
+html[lang=hi] .backbox b{font-family:"Noto Serif Devanagari",serif}
 .box p:last-child,.ask p:last-child{margin-bottom:0}
 .ask{margin-top:32px;border:2px solid var(--ink);border-radius:10px;padding:30px}
 .ask .label{margin:0 0 8px;font:600 14px Inter,sans-serif;color:var(--accent)}
@@ -151,6 +161,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;font:400 13px/1.6 In
  footer{padding-bottom:90px}
 }
 @media(max-width:560px){
+ .chain li{padding-left:50px;font-size:17px}
  .hook{font-size:20px}
  .qgrid{grid-template-columns:minmax(0,1fr)}
  .qc blockquote{font-size:17px}
