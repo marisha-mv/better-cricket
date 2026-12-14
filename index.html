@@ -101,6 +101,12 @@ blockquote cite{display:block;margin-top:12px;font:500 14px Inter,sans-serif;col
 .facts{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:12px}
 .facts li{padding:14px 18px;border-left:3px solid var(--accent);background:var(--card);border-radius:0 8px 8px 0;font-size:18px;line-height:1.6}
 .facts li b{font-family:Inter,sans-serif;font-weight:700;font-size:16px;display:block;margin-bottom:2px}
+.qgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0 18px}
+.qc{margin:0;padding:20px 20px 16px;border:1px solid var(--line);border-radius:10px;background:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.qc blockquote{margin:0;padding:0;border:0;font-size:19px;line-height:1.45;font-style:italic}
+.qc figcaption{font:400 13px/1.45 Inter,sans-serif;color:var(--mute)}
+.qc figcaption b{display:block;font-size:15px;color:var(--ink);font-weight:700}
+.fair{font-size:15px!important;line-height:1.6!important;padding:14px 16px;background:var(--card);border-radius:8px;margin:0 0 8px!important}
 .box p:last-child,.ask p:last-child{margin-bottom:0}
 .ask{margin-top:32px;border:2px solid var(--ink);border-radius:10px;padding:30px}
 .ask .label{margin:0 0 8px;font:600 14px Inter,sans-serif;color:var(--accent)}
@@ -161,6 +167,8 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;font:400 13px/1.6 In
  footer{padding-bottom:90px}
 }
 @media(max-width:560px){
+ .qgrid{grid-template-columns:minmax(0,1fr)}
+ .qc blockquote{font-size:17px}
  .sbar,.sq{grid-template-columns:96px minmax(0,1fr) 46px;gap:10px;font-size:13px}
  .chart{padding:16px}
  .tl .lb small{display:none}
@@ -182,7 +190,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;font:400 13px/1.6 In
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><b>Better Cricket</b><nav><a href="#letter">The letter</a><a href="#evidence">Evidence</a><a href="#sources">Sources</a><a href="#comments">Why fans signed</a><a class="cta" href="#sign">Sign</a></nav></div></header>
+<header class="top"><div class="wrap"><b>Better Cricket</b><nav><a href="#letter">The letter</a><a href="#experts">Experts</a><a href="#evidence">Evidence</a><a href="#sources">Sources</a><a href="#comments">Why fans signed</a><a class="cta" href="#sign">Sign</a></nav></div></header>
 
 <main class="wrap" id="letter">
  <div class="intro">
@@ -242,9 +250,21 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;font:400 13px/1.6 In
   <p>We are fans of the Indian cricket team, in India and around the world. Under Mr Gambhir, India won the 2025 Champions Trophy, the 2025 Asia Cup and the 2026 T20 World Cup, and are ranked No. 1 in ODI cricket.<sup><a href="#s1">1</a></sup> We thank him and the players for that.</p>
   <p>But a team is more than its trophies, and we are worried about what is happening to ours. It started with our greats: Ravichandran Ashwin retired in the middle of a tour, and Rohit Sharma and Virat Kohli left Test cricket within days of each other.<sup><a href="#s2">2</a></sup> Players play their best when they feel safe in the dressing room and have time in settled roles to build a rhythm. Under Mr Gambhir, our players have had neither.</p>
 
+  <h2 id="experts">What India's cricket greats are saying</h2>
+  <p>We are not the only ones worried. Some of the most respected names in Indian cricket have said the same thing in public.</p>
+  <div class="qgrid">
+   <figure class="qc"><blockquote>“Koi backing nahi hai, sab darr ke khel rahe hain. Everyone is playing with fear. No one is playing freely.”</blockquote><figcaption><b>Mohammad Kaif</b><span>Former India batter · Nov 2025<sup><a href="#s13">13</a></sup></span></figcaption></figure>
+   <figure class="qc"><blockquote>“Under your leadership, there have been too many changes. The team has only been transiting. You keep saying transition and ensure no one becomes permanent.”</blockquote><figcaption><b>Kris Srikkanth</b><span>Former India captain and chief selector · Dec 2026<sup><a href="#s14">14</a></sup></span></figcaption></figure>
+   <figure class="qc"><blockquote>“Experience optional, transition permanent.”</blockquote><figcaption><b>Ravi Shastri</b><span>Former India head coach · Dec 2026<sup><a href="#s15">15</a></sup></span></figcaption></figure>
+   <figure class="qc"><blockquote>“You can't get players in a side and hope they will develop and grow in the team.”</blockquote><figcaption><b>Anil Kumble</b><span>Former India captain and head coach · Nov 2025<sup><a href="#s16">16</a></sup></span></figcaption></figure>
+   <figure class="qc"><blockquote>“Gambhir's comments were out of place and hit below the belt. That, to me, is simply not cricket.”</blockquote><figcaption><b>Kapil Dev</b><span>1983 World Cup-winning captain · Dec 2026<sup><a href="#s17">17</a></sup></span></figcaption></figure>
+   <figure class="qc"><blockquote>“If a player is dropped, tell them why so that the player is not in doubt.”</blockquote><figcaption><b>Mohammad Kaif</b><span>Former India batter · Jul 2026<sup><a href="#s21">21</a></sup></span></figcaption></figure>
+  </div>
+  <p class="note fair">Not everyone agrees. After the South Africa series in November 2025, Sunil Gavaskar said <i>“the coach can prepare a team. But it's out there in the middle that the players have to deliver,”</i> and R Ashwin defended Mr Gambhir too.<sup><a href="#s20">20</a></sup> A year later, Ashwin said of Siraj's treatment that <i>“the team management is running a lorry over him.”</i><sup><a href="#s18">18</a></sup></p>
+
   <h2>Players who don't feel safe</h2>
   <ul class="facts">
-   <li><b>Siraj left out of the XI while leading the attack.</b> India's leading wicket-taker in this World Test Championship cycle, 43 wickets in 11 matches, was left out of the Tests in New Zealand.<sup><a href="#s6">6</a></sup></li>
+   <li><b>Siraj left out of the XI while leading the attack.</b> India's leading wicket-taker in this World Test Championship cycle, 43 wickets in 11 matches, was left out of the XI for both Tests in New Zealand. Ashwin called it “running a lorry over” him.<sup><a href="#s6">6</a>, <a href="#s18">18</a></sup></li>
    <li><b>Senior players going around the coach.</b> In June 2026, senior players reportedly went to the board about their roles in the ODI team without going through him.<sup><a href="#s8">8</a></sup></li>
   </ul>
   <p>When former India players asked why Siraj was left out, Mr Gambhir said:<sup><a href="#s6">6</a></sup></p>
@@ -256,6 +276,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;font:400 13px/1.6 In
 
   <h2 id="evidence">Where it shows</h2>
   <p class="note" style="font-size:15px">Every figure is linked in the sources below.</p>
+  <p>ESPNcricinfo's Karthik Krishnaswamy wrote that Mr Gambhir's Test record “does no justice to the players at his disposal.”<sup><a href="#s19">19</a></sup></p>
   <div class="stats">
    <div><b>37.5%</b><span>Test win rate: 9 won, 10 lost, 5 drawn in 24 Tests<sup><a href="#s3">3</a></sup></span></div>
    <div><b>2</b><span>home Test whitewashes in 13 months, ending an 18-series home winning run<sup><a href="#s4">4</a></sup></span></div>
@@ -320,6 +341,15 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;font:400 13px/1.6 In
     <li id="s10">ODI series lost: <a href="https://www.crictracker.com/cricket-analysis/india-series-loss-list-since-gautam-gambhir-became-head-coach/">CricTracker</a>; England, July 2026: <a href="https://newsonair.gov.in/england-beat-india-in-third-odi-seal-3-match-series-2-1-at-lords/">News on AIR</a>; New Zealand's first series win in India: <a href="https://www.icc-cricket.com/news/kohli-ton-in-vain-as-new-zealand-secure-historic-series-win">ICC, 18 Jan 2026</a></li>
     <li id="s11">VVS Laxman's record as stand-in coach: <a href="https://www.mykhel.com/cricket/explained-why-vvs-laxman-could-replace-gautam-gambhir-as-india-coach-449527.html">myKhel, 7 Aug 2026</a></li>
     <li id="s12">Laxman for the Zimbabwe ODIs: <a href="https://thesportstak.com/cricket/story/gautam-gambhir-to-skip-odi-series-against-zimbabwe-vvs-laxman-to-be-indias-interim-head-coach-abste-3565910-2026-12-03">SportsTak, 3 Dec 2026</a>; <a href="https://www.india.com/sports/cricket/amid-storm-over-gautam-gambhir-press-conference-vvs-laxman-to-be-head-coach-of-odi-team-vs-zimbabwe-next-month-8550051/">India.com</a></li>
+    <li id="s13">Mohammad Kaif, YouTube, Nov 2025: <a href="https://odishatv.in/sports/players-are-playing-with-fear-former-india-star-slams-team-management-10783411">OdishaTV, 17 Nov 2025</a></li>
+    <li id="s14">Kris Srikkanth, YouTube, Dec 2026: <a href="https://www.crictracker.com/cricket-news/keep-saying-transition-and-ensure-no-one-becomes-permanent-kris-srikkanth-on-gambhir-3197/">CricTracker, 4 Dec 2026</a></li>
+    <li id="s15">Ravi Shastri on X, 1 Dec 2026, via AFP: <a href="https://www.khaleejtimes.com/sports/cricket/india-coach-gambhir-under-fire-as-pundits-hit-back-after-outburst-2">Khaleej Times</a></li>
+    <li id="s16">Anil Kumble on the official broadcast, via PTI: <a href="https://www.orissapost.com/all-rounder-obsession-endless-chopping-ex-players-slam-indias-test-approach/">OrissaPOST, 26 Nov 2025</a></li>
+    <li id="s17">Kapil Dev to PTI, 5 Dec 2026: <a href="https://www.nationalheraldindia.com/sports/kapil-dev-gautam-gambhir-gavaskar-shastri-remarks">National Herald</a></li>
+    <li id="s18">R Ashwin, YouTube, Dec 2026: <a href="https://www.thedailyjagran.com/cricket/news/why-talk-about-patriotism-ashwin-hits-back-at-gautam-gambhir-over-explosive-press-conference-10338528">Daily Jagran, 3 Dec 2026</a></li>
+    <li id="s19">Karthik Krishnaswamy: <a href="https://africa.espn.com/cricket/story/_/id/47022036/the-gambhir-gamble-paying-india">ESPNcricinfo, 19 Nov 2025</a></li>
+    <li id="s20">Sunil Gavaskar, India Today, via AFP: <a href="https://www.ewn.co.za/2025/11/27/gavaskar-calls-for-post-mortem-after-india-test-debacle">EWN, 27 Nov 2025</a>; R Ashwin: <a href="https://gulfnews.com/sport/cricket/gavaskar-ashwin-back-coach-gambhir-after-south-africa-whitewash-1.500361641">Gulf News, 27 Nov 2025</a></li>
+    <li id="s21">Mohammad Kaif to Cricbuzz: <a href="https://www.crictracker.com/cricket-news/ill-give-him-4-out-of-10-mohammad-kaif-rates-gautam-gambhirs-tenure-as-india-coach/">CricTracker, 15 Jul 2026</a></li>
    </ol>
   </section>
  </div>
